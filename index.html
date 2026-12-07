@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitsu Bake · Pre-Order</title>
+<meta name="description" content="Mitsu Bake: kue homemade sistem pre-order. From our oven to your heart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@700&family=Fraunces:opsz,wght@9..144,600&family=Zen+Maru+Gothic:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;color-scheme:light}
+html,body{overflow-x:clip}
+
+@media (max-width:600px){
+.hdr{padding:12px 16px!important;gap:10px!important}
+.nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;padding-bottom:4px;scrollbar-width:none}
+.nav a{flex:none;padding:10px 14px!important;border:1px solid #D9B77A;font-size:14px;white-space:nowrap}
+.nav .navcta{order:-1;border-color:#B83A2B}
+.hero{padding:36px 20px 48px!important;gap:36px!important}
+section[id]{padding-left:16px!important;padding-right:16px!important;padding-top:52px!important;padding-bottom:52px!important}
+h2{font-size:40px!important}
+.grid{gap:12px!important}
+.card{flex:1 1 calc(50% - 6px)!important;max-width:calc(50% - 6px)!important;min-width:0;box-sizing:border-box}.card *{min-width:0}
+.cardBody{padding:12px!important;gap:6px!important}
+.cardBody h3{font-size:21px!important}
+.cardBody p{font-size:13px!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ctrl{flex-direction:column;align-items:stretch!important;gap:8px!important}
+.step{justify-content:space-between}
+.step button{width:44px!important}
+.ctrl>button{width:100%;padding:0!important}
+.card span[style*="position: absolute"]{font-size:10px!important;padding:4px 8px!important;top:8px!important;left:8px!important}
+.cartbar>div{padding:10px 14px!important;gap:8px!important}
+.cnames{display:none}
+.cartbar a,.cartbar button{padding:0 16px!important;font-size:15px!important}
+}
+@media (max-width:600px){.heroPic{width:min(300px,calc(100vw - 80px))!important;height:min(300px,calc(100vw - 80px))!important}.sun{width:112px!important;height:112px!important;right:-14px!important;top:-26px!important}.sun span{font-size:23px!important}}
+a{color:#4A2C17}a:hover{color:#B83A2B}
+html{scroll-behavior:smooth}
+section[id],footer[id]{scroll-margin-top:16px}
+a,button{transition:transform .15s ease,filter .2s ease}
+a:hover,button:hover{filter:brightness(1.08)}
+a:active,button:active{transform:scale(.95)}
+@keyframes stampA{0%{transform:scale(1.8) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes stampB{0%{transform:scale(1.8) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.stampA{animation:stampA .5s cubic-bezier(.2,.8,.3,1.2)}
+.stampB{animation:stampB .5s cubic-bezier(.2,.8,.3,1.2)}
+.slideUp{animation:slideUp .4s ease-out}
+.logoIn{animation:stampA .8s cubic-bezier(.2,.8,.3,1.2) .2s both}
+
+/* ===== Popup pembayaran ===== */
+.payBtn{border:0;cursor:pointer;font-family:inherit}
+#payModal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(43,24,10,.62);animation:fadeIn .2s ease-out}
+#payModal.open{display:flex}
+@media (min-width:640px){#payModal{align-items:center;padding:24px}}
+.payBox{position:relative;width:100%;max-width:520px;max-height:94vh;overflow-y:auto;background:#FFF7E8;color:#4A2C17;border-top:4px solid #E0A526;box-sizing:border-box;padding:26px 24px 24px;animation:popIn .3s ease-out}
+@media (min-width:640px){.payBox{border:2px solid #B07A0E;outline:1px solid #B07A0E;outline-offset:-8px;padding:32px 34px 30px}}
+.payClose{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;color:#4A2C17;cursor:pointer}
+.payTabs{display:flex;border:1px solid #B07A0E}
+.payTabs button{flex:1;min-height:48px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:#4A2C17;cursor:pointer}
+.payTabs button[aria-selected="true"]{background:#4A2C17;color:#FFF7E8}
+.payPanel{display:none;flex-direction:column;gap:14px;padding:18px;border:1px solid #D9B77A;border-top:0;background:#FFFDF8}
+.payPanel.on{display:flex}
+.copyRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#F8EBD3;border:1px dashed #B07A0E}
+.copyRow b{font-size:20px;letter-spacing:1px;word-break:break-all}
+.copyBtn{flex:none;min-height:40px;padding:0 14px;border:1px solid #4A2C17;background:#FFF7E8;font-family:inherit;font-size:14px;font-weight:600;color:#4A2C17;cursor:pointer}
+.copyBtn.done{background:#4A2C17;color:#FFF7E8}
+.qrisWrap{align-self:center;width:min(300px,100%);border:2px solid #B07A0E;padding:6px;background:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.qrisWrap img{display:block;width:100%;height:auto}
+.qrisMissing{display:none;text-align:center;font-size:14px;line-height:1.5;color:#8A5A0B;padding:16px}
+.paySteps{margin:0;padding:0 0 0 20px;font-size:14px;line-height:1.6;color:#5C3A1E}
+.payCheck{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #B07A0E;background:#FFFDF8;font-size:15px;line-height:1.5;cursor:pointer}
+.payCheck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#B83A2B}
+.sendWa{min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;text-decoration:none;background:#B83A2B;color:#FFF7E8!important;font-size:16px;font-weight:600}
+.sendWa[aria-disabled="true"]{background:#D9C3A4;color:#7A5A3C!important;pointer-events:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stampA,.stampB,.slideUp,.logoIn,#payModal,.payBox{animation:none}a:active,button:active{transform:none}}
+</style>
+</head>
+<body>
+<div style="background: #FFF7E8; color: #4A2C17; font-family: 'DM Sans', sans-serif; font-size: 16px">
+<header class="hdr" style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+<span class="logoIn" style="width: 48px; height: 48px; border-radius: 8px; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 30px; color: #FFF7E8">蜜</span>
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Fraunces', serif; font-weight: 600; font-size: 34px; line-height: 0.95; color: #4A2C17">Mitsu</span><span style="font-size: 12px; font-weight: 600; letter-spacing: 7px; color: #4A2C17">BAKE</span></span>
+</a>
+<nav class="nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-weight: 500">
+<a href="#menu" style="text-decoration: none">Menu</a>
+<a href="#cara-order" style="text-decoration: none">Cara Order</a>
+<a href="#aturan-po" style="text-decoration: none">Aturan PO</a>
+<a href="#cs" style="text-decoration: none">Customer Service</a>
+<a class="navcta" href="#order" style="text-decoration: none; padding: 12px 22px; background: #B83A2B; color: #FFF7E8; font-weight: 600">Pre-Order Sekarang</a>
+</nav>
+</header>
+<div style="height: 1px; background: #B07A0E; opacity: 0.5"></div>
+
+<div style="position: relative; overflow: hidden"><svg style="position: absolute; inset: 0; pointer-events: none" width="100%" height="100%" aria-hidden="true"><defs><pattern id="sg-hero" width="120" height="60" patternUnits="userSpaceOnUse"><g id="sg-hero-w" fill="#FFF7E8" stroke="#E0A526" stroke-width="1.5"><circle r="58"></circle><circle r="44"></circle><circle r="30"></circle><circle r="16"></circle></g><use href="#sg-hero-w" x="120" y="0"></use><use href="#sg-hero-w" x="60" y="30"></use><use href="#sg-hero-w" x="0" y="60"></use><use href="#sg-hero-w" x="120" y="60"></use></pattern></defs><rect width="100%" height="100%" fill="url(#sg-hero)" opacity="0.35"></rect></svg><section class="hero" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 5px; color: #B83A2B">HOMEMADE BAKERY · PRE-ORDER · 手作り</div>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(46px, 11vw, 76px); line-height: 1; color: #4A2C17">From our oven<br>to your heart</h1>
+<p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.6">Kue homemade yang dibuat fresh dengan bahan pilihan. Pesan online, lalu ambil sendiri atau kami antar ke rumahmu.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+<a href="#menu" style="text-decoration: none; padding: 16px 30px; background: #B83A2B; color: #FFF7E8; font-weight: 600">Lihat Menu</a>
+<a href="#cara-order" style="text-decoration: none; padding: 14px 28px; border: 2px solid #4A2C17; font-weight: 600">Cara Order</a>
+</div>
+</div>
+<div style="flex: 1 1 340px; display: flex; justify-content: center">
+<div class="heroPic" style="position: relative; width: 340px; height: 340px">
+<div style="position: absolute; inset: 0; border: 2px solid #B07A0E"></div>
+<div style="position: absolute; inset: 14px; background: #F4E4C8; overflow: hidden"><img src="img/salt-bread.jpg" alt="Salt Bread Mitsu Bake" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div style="position: absolute; left: -18px; bottom: 34px; padding: 12px 22px 12px 18px; background: #B83A2B; color: #FFF7E8; box-shadow: 0 6px 16px rgba(74,44,23,0.25); display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 4px">一番人気 · BEST SELLER</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; line-height: 1.1">Salt Bread</span>
+</div>
+<div class="sun" style="position: absolute; right: -36px; top: -36px; width: 150px; height: 150px; border-radius: 50%; background: #B83A2B; display: flex; align-items: center; justify-content: center">
+<span style="writing-mode: vertical-rl; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 30px; letter-spacing: 4px; color: #FFF7E8">焼きたて</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<section id="menu" style="position: relative; overflow: hidden; background: #F8EBD3; padding: 80px 32px">
+<svg style="position: absolute; inset: 0; pointer-events: none" width="100%" height="100%" aria-hidden="true"><defs><pattern id="sg-menu" width="120" height="60" patternUnits="userSpaceOnUse"><g id="sg-menu-w" fill="#F8EBD3" stroke="#E0A526" stroke-width="1.5"><circle r="58"></circle><circle r="44"></circle><circle r="30"></circle><circle r="16"></circle></g><use href="#sg-menu-w" x="120" y="0"></use><use href="#sg-menu-w" x="60" y="30"></use><use href="#sg-menu-w" x="0" y="60"></use><use href="#sg-menu-w" x="120" y="60"></use></pattern></defs><rect width="100%" height="100%" fill="url(#sg-menu)" opacity="0.55"></rect></svg>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; letter-spacing: 6px; color: #B83A2B">お品書き</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 1.05">Menu Kami</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 22px 28px; background: #FFF7E8; border: 2px solid #B83A2B; outline: 1px solid #B83A2B; outline-offset: 5px">
+<div style="flex: none; width: 64px; height: 64px; border-radius: 50%; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 24px; color: #FFF7E8">特典</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.15; color: #4A2C17">Belanja di atas Rp50.000, gratis 1 Coffee Bean Cookies</div>
+<div style="font-size: 15px; line-height: 1.5; color: #5C3A1E">Bonus 1 bungkus (isi 7 pcs) per pesanan. Tidak berlaku kelipatan, dihitung dari total harga kue sebelum ongkir.</div>
+</div>
+</div>
+<div class="grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 28px">
+<article class="card" style="flex: 1 1 300px; max-width: 380px; background: #FFF7E8; border: 1px solid #D9B77A; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #F4E4C8; overflow: hidden"><img src="img/salt-bread.jpg" alt="Salt Bread" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="cardBody" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1">Salt Bread</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C3A1E; flex: 1">Roti mentega lembut dengan kulit renyah dan taburan garam laut di atasnya.</p>
+<div style="font-weight: 600; font-size: 18px; color: #8A5A0B">Rp12.000 <span style="font-weight: 500; font-size: 15px; color: #6B4423">/ pcs</span></div>
+<div class="ctrl" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px">
+<div class="step" style="display: flex; align-items: center; border: 1px solid #B07A0E">
+<button type="button" aria-label="Kurangi Salt Bread" data-dec="salt" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">−</button>
+<span data-q="salt" style="width: 32px; text-align: center; font-weight: 600">0</span>
+<button type="button" aria-label="Tambah jumlah Salt Bread" data-inc="salt" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">+</button>
+</div>
+<button type="button" data-inc="salt" style="height: 46px; padding: 0 20px; border: 0; background: #4A2C17; color: #FFF7E8; font-family: inherit; font-size: 15px; font-weight: 600">Tambah</button>
+</div>
+</div>
+</article>
+<article class="card" style="flex: 1 1 300px; max-width: 380px; background: #FFF7E8; border: 1px solid #D9B77A; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #F4E4C8; overflow: hidden"><img src="img/hokkaido-cheese-tart.jpg" alt="Hokkaido Cheese Tart" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="cardBody" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1">Hokkaido Cheese Tart</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C3A1E; flex: 1">Tart keju lembut dengan kulit renyah, dipanggang fresh setiap hari.</p>
+<div style="font-weight: 600; font-size: 18px; color: #8A5A0B">Rp5.000 <span style="font-weight: 500; font-size: 15px; color: #6B4423">/ pcs</span></div>
+<div class="ctrl" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px">
+<div class="step" style="display: flex; align-items: center; border: 1px solid #B07A0E">
+<button type="button" aria-label="Kurangi Hokkaido Cheese Tart" data-dec="tart" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">−</button>
+<span data-q="tart" style="width: 32px; text-align: center; font-weight: 600">0</span>
+<button type="button" aria-label="Tambah jumlah Hokkaido Cheese Tart" data-inc="tart" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">+</button>
+</div>
+<button type="button" data-inc="tart" style="height: 46px; padding: 0 20px; border: 0; background: #4A2C17; color: #FFF7E8; font-family: inherit; font-size: 15px; font-weight: 600">Tambah</button>
+</div>
+</div>
+</article>
+<article class="card" style="flex: 1 1 300px; max-width: 380px; background: #FFF7E8; border: 1px solid #D9B77A; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #F4E4C8; overflow: hidden"><img src="img/cheese-cuit.jpg" alt="Cheese Cuit" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="cardBody" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1">Cheese Cuit</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C3A1E; flex: 1">Lapisan biskuit dan krim lembut dalam cup, ditutup taburan bubuk cokelat.</p>
+<div style="font-weight: 600; font-size: 18px; color: #8A5A0B">Rp10.000 <span style="font-weight: 500; font-size: 15px; color: #6B4423">/ pcs</span></div>
+<div class="ctrl" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px">
+<div class="step" style="display: flex; align-items: center; border: 1px solid #B07A0E">
+<button type="button" aria-label="Kurangi Cheese Cuit" data-dec="cheese" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">−</button>
+<span data-q="cheese" style="width: 32px; text-align: center; font-weight: 600">0</span>
+<button type="button" aria-label="Tambah jumlah Cheese Cuit" data-inc="cheese" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">+</button>
+</div>
+<button type="button" data-inc="cheese" style="height: 46px; padding: 0 20px; border: 0; background: #4A2C17; color: #FFF7E8; font-family: inherit; font-size: 15px; font-weight: 600">Tambah</button>
+</div>
+</div>
+</article>
+<article class="card" style="flex: 1 1 300px; max-width: 380px; background: #FFF7E8; border: 1px solid #D9B77A; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #F4E4C8; overflow: hidden"><img src="img/cookies-coffee-bean.jpg" alt="Coffee Bean Cookies" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="cardBody" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1">Coffee Bean Cookies</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C3A1E; flex: 1">Cookies mungil berbentuk biji kopi dengan aroma kopi yang wangi. Satu bungkus isi 7 pcs.</p>
+<div style="font-weight: 600; font-size: 18px; color: #8A5A0B">Rp6.000 <span style="font-weight: 500; font-size: 15px; color: #6B4423">/ isi 7 pcs</span></div>
+<div class="ctrl" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px">
+<div class="step" style="display: flex; align-items: center; border: 1px solid #B07A0E">
+<button type="button" aria-label="Kurangi Coffee Bean Cookies" data-dec="coffee" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">−</button>
+<span data-q="coffee" style="width: 32px; text-align: center; font-weight: 600">0</span>
+<button type="button" aria-label="Tambah jumlah Coffee Bean Cookies" data-inc="coffee" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">+</button>
+</div>
+<button type="button" data-inc="coffee" style="height: 46px; padding: 0 20px; border: 0; background: #4A2C17; color: #FFF7E8; font-family: inherit; font-size: 15px; font-weight: 600">Tambah</button>
+</div>
+</div>
+</article>
+<article class="card" style="flex: 1 1 300px; max-width: 380px; background: #FFF7E8; border: 1px solid #D9B77A; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #F4E4C8; overflow: hidden"><img src="img/brownies.jpg" alt="Brownies" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="cardBody" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1">Brownies</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C3A1E; flex: 1">Brownies cokelat pekat dengan tekstur fudgy dan lapisan atas yang crackly. Satu box isi 4 pcs.</p>
+<div style="font-weight: 600; font-size: 18px; color: #8A5A0B">Rp12.000 <span style="font-weight: 500; font-size: 15px; color: #6B4423">/ isi 4 pcs</span></div>
+<div class="ctrl" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px">
+<div class="step" style="display: flex; align-items: center; border: 1px solid #B07A0E">
+<button type="button" aria-label="Kurangi Brownies" data-dec="brownies" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">−</button>
+<span data-q="brownies" style="width: 32px; text-align: center; font-weight: 600">0</span>
+<button type="button" aria-label="Tambah jumlah Brownies" data-inc="brownies" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; color: #4A2C17">+</button>
+</div>
+<button type="button" data-inc="brownies" style="height: 46px; padding: 0 20px; border: 0; background: #4A2C17; color: #FFF7E8; font-family: inherit; font-size: 15px; font-weight: 600">Tambah</button>
+</div>
+</div>
+</article>
+<article class="card" style="flex: 1 1 300px; max-width: 380px; background: #FFF7E8; border: 1px solid #D9B77A; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #F4E4C8; overflow: hidden"><svg style="display: block; opacity: 0.75" viewBox="0 0 400 300" width="100%" height="100%" role="img" aria-label="Ilustrasi Lapis Legit"><ellipse cx="200" cy="232" rx="165" ry="40" fill="#FFF7E8" stroke="#D9B77A" stroke-width="2"></ellipse><g><rect x="110" y="105" width="180" height="14" fill="#E8B65C"></rect><rect x="110" y="119" width="180" height="14" fill="#7A4A22"></rect><rect x="110" y="133" width="180" height="14" fill="#E8B65C"></rect><rect x="110" y="147" width="180" height="14" fill="#7A4A22"></rect><rect x="110" y="161" width="180" height="14" fill="#E8B65C"></rect><rect x="110" y="175" width="180" height="14" fill="#7A4A22"></rect><rect x="110" y="189" width="180" height="14" fill="#E8B65C"></rect><rect x="110" y="203" width="180" height="14" fill="#7A4A22"></rect></g><path d="M290 105 L320 92 L320 204 L290 217 Z" fill="#C9772B"></path><path d="M110 105 L140 92 L320 92 L290 105 Z" fill="#8A5A2B"></path><rect x="110" y="217" width="180" height="6" fill="#6B4423"></rect></svg><span style="position: absolute; top: 14px; left: 14px; padding: 6px 12px; background: #B83A2B; color: #FFF7E8; font-size: 12px; font-weight: 600; letter-spacing: 1px">Coming Soon · Khusus Natal &amp; Imlek</span></div>
+<div class="cardBody" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1">Lapis Legit</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C3A1E; flex: 1">Kue lapis klasik dengan aroma rempah dan mentega, dipanggang lapis demi lapis.</p>
+<div style="margin-top: 6px; min-height: 46px; display: flex; align-items: center; justify-content: center; border: 1px dashed #B07A0E; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 22px; color: #8A5A0B">Coming Soon</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<div style="position: relative; overflow: hidden"><div aria-hidden="true" style="position: absolute; right: -140px; top: 40px; width: 360px; height: 360px; border-radius: 50%; background: #B83A2B; opacity: 0.08"></div><div aria-hidden="true" style="position: absolute; left: -100px; bottom: -120px; width: 280px; height: 280px; border-radius: 50%; border: 2px solid #B07A0E; opacity: 0.35"></div><section id="cara-order" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; letter-spacing: 6px; color: #B83A2B">ご注文方法</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 1.05">Cara Order</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 12px">
+<div style="width: 72px; height: 72px; border-radius: 50%; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 32px; color: #FFF7E8">一</div>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px">Pilih kue</h3>
+<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.55; color: #5C3A1E">Pilih kue favoritmu dari menu dan atur jumlahnya.</p>
+</div>
+
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 12px">
+<div style="width: 72px; height: 72px; border-radius: 50%; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 32px; color: #FFF7E8">二</div>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px">Isi form pesanan</h3>
+<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.55; color: #5C3A1E">Lengkapi data, lalu pilih ambil sendiri atau kirim lewat kurir online.</p>
+</div>
+
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 12px">
+<div style="width: 72px; height: 72px; border-radius: 50%; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 32px; color: #FFF7E8">三</div>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px">Bayar &amp; kirim pesanan</h3>
+<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.55; color: #5C3A1E">Bayar langsung via QRIS atau transfer BCA, lalu kirim pesanan dan bukti bayar ke WhatsApp admin.</p>
+</div>
+
+</div>
+</section>
+</div>
+
+<section id="aturan-po" style="max-width: 900px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; letter-spacing: 6px; color: #B83A2B">予約のルール</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 1.05">Aturan Pre-Order</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; border: 2px solid #B07A0E; outline: 1px solid #B07A0E; outline-offset: 6px; background: #FFF7E8; padding: 8px 32px"><li style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E3C995"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #B83A2B; color: #FFF7E8; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px">一</span><span style="font-size: 17px; line-height: 1.6; padding-top: 7px">Semua kue dibuat fresh sesuai pesanan (sistem pre-order), tidak ada stok siap jual.</span></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E3C995"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #B83A2B; color: #FFF7E8; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px">二</span><span style="font-size: 17px; line-height: 1.6; padding-top: 7px">Pemesanan paling lambat H-[X] sebelum tanggal ambil atau kirim.</span></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E3C995"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #B83A2B; color: #FFF7E8; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px">三</span><span style="font-size: 17px; line-height: 1.6; padding-top: 7px">Wajib mencantumkan nama, nomor WhatsApp aktif, dan alamat lengkap. Pesanan tanpa alamat lengkap tidak akan diproses.</span></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E3C995"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #B83A2B; color: #FFF7E8; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px">四</span><span style="font-size: 17px; line-height: 1.6; padding-top: 7px">Pembayaran penuh di muka via QRIS atau transfer BCA saat memesan. Pesanan baru diproses setelah bukti bayar dicek admin.</span></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E3C995"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #B83A2B; color: #FFF7E8; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px">五</span><span style="font-size: 17px; line-height: 1.6; padding-top: 7px">Pesanan yang sudah dibayar tidak dapat dibatalkan. Perubahan jadwal paling lambat H-[X].</span></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E3C995"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #B83A2B; color: #FFF7E8; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px">六</span><span style="font-size: 17px; line-height: 1.6; padding-top: 7px">Ongkir kurir online (GoSend / GrabExpress) ditanggung pembeli sesuai tarif aplikasi.</span></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E3C995"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #B83A2B; color: #FFF7E8; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px">七</span><span style="font-size: 17px; line-height: 1.6; padding-top: 7px">Untuk ambil sendiri, mohon datang sesuai jadwal yang sudah disepakati dengan admin.</span></li></ol>
+</section>
+
+<section id="order" style="position: relative; overflow: hidden; background: #F8EBD3; padding: 80px 32px">
+<svg style="position: absolute; inset: 0; pointer-events: none" width="100%" height="100%" aria-hidden="true"><defs><pattern id="sg-order" width="120" height="60" patternUnits="userSpaceOnUse"><g id="sg-order-w" fill="#F8EBD3" stroke="#E0A526" stroke-width="1.5"><circle r="58"></circle><circle r="44"></circle><circle r="30"></circle><circle r="16"></circle></g><use href="#sg-order-w" x="120" y="0"></use><use href="#sg-order-w" x="60" y="30"></use><use href="#sg-order-w" x="0" y="60"></use><use href="#sg-order-w" x="120" y="60"></use></pattern></defs><rect width="100%" height="100%" fill="url(#sg-order)" opacity="0.55"></rect></svg>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; letter-spacing: 6px; color: #B83A2B">ご注文</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 1.05">Form Pre-Order</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<form id="orderForm" novalidate style="flex: 999 1 520px; min-width: 0; background: #FFF7E8; border: 1px solid #D9B77A; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px">Nama lengkap <span style="color: #B83A2B">(wajib)</span><input type="text" required placeholder="Nama kamu" id="f-nama" style="padding: 13px 14px; border: 1px solid #B07A0E; background: #FFFDF8; font-family: inherit; font-size: 16px; color: #4A2C17"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px">Nomor WhatsApp <span style="color: #B83A2B">(wajib)</span><input type="tel" required placeholder="08xx xxxx xxxx" id="f-wa" style="padding: 13px 14px; border: 1px solid #B07A0E; background: #FFFDF8; font-family: inherit; font-size: 16px; color: #4A2C17"></label>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 15px">Pengambilan</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid #B07A0E; font-weight: 500"><input type="radio" name="ambil" value="Ambil sendiri" checked style="accent-color: #B83A2B">Ambil sendiri</label>
+<label style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid #B07A0E; font-weight: 500"><input type="radio" name="ambil" value="Kurir online" style="accent-color: #B83A2B">Kurir online (GoSend / GrabExpress)</label>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px">Alamat lengkap <span style="color: #B83A2B">(wajib)</span><textarea rows="3" required placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, dan patokan" id="f-alamat" style="padding: 13px 14px; border: 1px solid #B07A0E; background: #FFFDF8; font-family: inherit; font-size: 16px; color: #4A2C17; resize: vertical"></textarea></label>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px">Tanggal ambil / kirim<input type="date" id="f-tanggal" style="padding: 12px 14px; border: 1px solid #B07A0E; background: #FFFDF8; font-family: inherit; font-size: 16px; color: #4A2C17"></label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px">Jam<input type="time" id="f-jam" style="padding: 12px 14px; border: 1px solid #B07A0E; background: #FFFDF8; font-family: inherit; font-size: 16px; color: #4A2C17"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px">Catatan (opsional)<textarea rows="2" placeholder="Misalnya: tulisan ucapan, tanpa kacang" id="f-catatan" style="padding: 13px 14px; border: 1px solid #B07A0E; background: #FFFDF8; font-family: inherit; font-size: 16px; color: #4A2C17; resize: vertical"></textarea></label>
+</form>
+<aside style="flex: 1 1 320px; background: #4A2C17; color: #FFF7E8; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">Ringkasan Pesanan</h3>
+<div style="height: 1px; background: #E0A526; opacity: 0.6"></div>
+<div data-if="hasItems" style="display: none">
+<div id="cartRows" style="display: contents"></div>
+</div>
+<div data-if="noItems" style="display: none"><div style="font-style: italic; color: #EAD9BC">Belum ada kue dipilih. Tekan + atau Tambah di menu.</div></div>
+<div data-if="promo" style="display: none"><div style="display: flex; justify-content: space-between; gap: 12px; color: #F2C66B; font-weight: 600"><span>Bonus: Coffee Bean Cookies (isi 7 pcs) × 1</span><span>Gratis</span></div></div>
+<div data-if="promoHint" style="display: none"><div style="font-size: 14px; line-height: 1.5; color: #F2C66B"><span data-t="promoGap"></span> untuk dapat bonus 1 Coffee Bean Cookies (belanja di atas Rp50.000).</div></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Pengiriman: <span data-t="metode"></span></span><span><span data-t="ongkirText"></span></span></div>
+<div style="height: 1px; background: #E0A526; opacity: 0.6"></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 20px"><span>Total</span><span style="color: #E0A526"><span data-t="totalText"></span></span></div>
+<div data-if="valid" style="display: none"><button type="button" data-pay class="payBtn" style="margin-top: 8px; min-height: 54px; display: flex; align-items: center; justify-content: center; background: #B83A2B; color: #FFF7E8; font-size: 16px; font-weight: 600">Lanjut ke Pembayaran</button></div>
+<div data-if="invalid" style="display: none">
+<button type="button" disabled style="margin-top: 8px; min-height: 54px; border: 1px solid #E0A526; background: transparent; color: #EAD9BC; font-family: inherit; font-size: 16px; font-weight: 600">Lanjut ke Pembayaran</button>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #F2C66B">Lengkapi dulu: <span data-t="missing"></span></p>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #EAD9BC">Bayar langsung via QRIS atau transfer BCA. Ongkir kurir online dibayar terpisah sesuai tarif aplikasi.</p>
+</aside>
+</div>
+</div>
+</section>
+<section id="cs" style="max-width: 1000px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; letter-spacing: 6px; color: #B83A2B">お客様窓口</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 1.05">Customer Service</h2>
+<p style="margin: 8px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6">Ada pertanyaan? Pilih topik di bawah untuk langsung chat admin di WhatsApp 0812-4175-6328.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="https://wa.me/6281241756328?text=Halo%20Mitsu%20Bake%21%20Saya%20mau%20tanya%20menu%20dan%20jadwal%20pre-order%20terdekat." target="_blank" rel="noopener" style="flex: 1 1 220px; min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 12px 18px; text-align: center; text-decoration: none; background: #FFF7E8; border: 1px solid #B07A0E; font-weight: 600">Tanya menu &amp; jadwal PO</a><a href="https://wa.me/6281241756328?text=Halo%20Mitsu%20Bake%21%20Saya%20mau%20konfirmasi%20pembayaran%20untuk%20pesanan%20atas%20nama%3A%20" target="_blank" rel="noopener" style="flex: 1 1 220px; min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 12px 18px; text-align: center; text-decoration: none; background: #FFF7E8; border: 1px solid #B07A0E; font-weight: 600">Konfirmasi pembayaran</a><a href="https://wa.me/6281241756328?text=Halo%20Mitsu%20Bake%21%20Saya%20mau%20cek%20status%20pesanan%20atas%20nama%3A%20" target="_blank" rel="noopener" style="flex: 1 1 220px; min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 12px 18px; text-align: center; text-decoration: none; background: #FFF7E8; border: 1px solid #B07A0E; font-weight: 600">Cek status pesanan</a><a href="https://wa.me/6281241756328?text=Halo%20Mitsu%20Bake%21%20Saya%20mau%20menyampaikan%20masukan/komplain%20tentang%20pesanan%20atas%20nama%3A%20" target="_blank" rel="noopener" style="flex: 1 1 220px; min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 12px 18px; text-align: center; text-decoration: none; background: #FFF7E8; border: 1px solid #B07A0E; font-weight: 600">Komplain &amp; masukan</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">Pertanyaan yang sering ditanyakan</h3>
+<details style="background: #FFF7E8; border: 1px solid #D9B77A; padding: 0 22px"><summary style="min-height: 56px; display: flex; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px">Bagaimana cara memesan?</summary><p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #5C3A1E">Pilih kue di menu, isi form pre-order, lalu tekan Lanjut ke Pembayaran. Bayar via QRIS atau transfer BCA, kemudian tekan Kirim Pesanan via WhatsApp dan lampirkan screenshot bukti bayarmu.</p></details><details style="background: #FFF7E8; border: 1px solid #D9B77A; padding: 0 22px"><summary style="min-height: 56px; display: flex; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px">Bisa bayar pakai apa saja?</summary><p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #5C3A1E">QRIS (bisa dari GoPay, OVO, DANA, ShopeePay, atau m-banking apa pun) dan transfer ke rekening BCA. Pembayaran penuh di muka saat memesan.</p></details><details style="background: #FFF7E8; border: 1px solid #D9B77A; padding: 0 22px"><summary style="min-height: 56px; display: flex; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px">Kapan pesanan saya dibuat?</summary><p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #5C3A1E">Kue dibuat fresh menjelang tanggal ambil atau kirim yang kamu pilih, setelah pembayaran dicek admin.</p></details><details style="background: #FFF7E8; border: 1px solid #D9B77A; padding: 0 22px"><summary style="min-height: 56px; display: flex; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px">Berapa ongkos kirimnya?</summary><p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #5C3A1E">Ambil sendiri gratis. Untuk kurir online (GoSend / GrabExpress), ongkir dibayar pembeli sesuai tarif aplikasi.</p></details><details style="background: #FFF7E8; border: 1px solid #D9B77A; padding: 0 22px"><summary style="min-height: 56px; display: flex; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px">Kenapa alamat lengkap wajib diisi?</summary><p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #5C3A1E">Supaya pesanan bisa dikirim tepat sasaran dan data pesananmu tercatat dengan benar, termasuk untuk ambil sendiri.</p></details><details style="background: #FFF7E8; border: 1px solid #D9B77A; padding: 0 22px"><summary style="min-height: 56px; display: flex; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px">Kapan Lapis Legit tersedia?</summary><p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #5C3A1E">Lapis Legit segera hadir khusus musim Natal dan Imlek. Follow Instagram @mitsubake.house untuk info pembukaan PO.</p></details>
+</div>
+</section>
+
+<footer id="kontak" style="background: #4A2C17; color: #FFF7E8; border-top: 4px solid #E0A526">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 8px; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 28px">蜜</span>
+<span style="font-family: 'Fraunces', serif; font-weight: 600; font-size: 32px">Mitsu Bake</span>
+</div>
+<div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #E0A526">From our oven to your heart</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="font-weight: 600; letter-spacing: 3px; font-size: 13px; color: #E0A526">KONTAK</div>
+<a href="https://instagram.com/mitsubake.house" target="_blank" rel="noopener" style="color: #FFF7E8">Instagram @mitsubake.house</a>
+<a href="https://wa.me/6281241756328" target="_blank" rel="noopener" style="color: #FFF7E8">WhatsApp 0812-4175-6328</a>
+<span>Sistem pre-order, dibuat fresh sesuai pesanan</span>
+</div>
+</div>
+</footer>
+<div data-if="hasItems" style="display: none">
+<div class="slideUp cartbar" style="position: sticky; bottom: 0; z-index: 5; background: #4A2C17; border-top: 3px solid #E0A526; color: #FFF7E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span data-stamp style="width: 44px; height: 44px; border-radius: 8px; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 26px; color: #FFF7E8">蜜</span>
+<div style="display: flex; flex-direction: column"><span data-stamp style="font-weight: 600; font-size: 16px; display: inline-block">Keranjang: <span data-t="count"></span> item</span><span class="cnames" style="font-size: 14px; color: #EAD9BC"><span data-t="cartNames"></span></span><div data-if="promo" style="display: none"><span style="font-size: 13px; font-weight: 600; color: #F2C66B">Bonus 1 Coffee Bean Cookies didapat!</span></div><div data-if="promoHint" style="display: none"><span style="font-size: 13px; color: #F2C66B"><span data-t="promoGap"></span> untuk bonus cookies</span></div></div>
+</div>
+<div style="display: flex; align-items: center; gap: 18px">
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; color: #E0A526"><span data-t="totalText"></span></span>
+<div data-if="valid" style="display: none"><button type="button" data-pay class="payBtn" style="min-height: 50px; display: flex; align-items: center; padding: 0 24px; background: #B83A2B; color: #FFF7E8; font-size: 16px; font-weight: 600">Bayar Sekarang</button></div>
+<div data-if="invalid" style="display: none"><a href="#order" style="min-height: 50px; display: flex; align-items: center; padding: 0 24px; background: #B83A2B; color: #FFF7E8; text-decoration: none; font-weight: 600">Isi Data &amp; Bayar</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== POPUP PEMBAYARAN ===== -->
+<div id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+<div class="payBox">
+<button type="button" class="payClose" data-close aria-label="Tutup">×</button>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-right: 36px">
+<div style="font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 15px; letter-spacing: 5px; color: #B83A2B">お支払い</div>
+<h2 id="payTitle" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 38px!important; line-height: 1.05">Pembayaran</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: #4A2C17; color: #FFF7E8">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #E0A526">TOTAL YANG HARUS DIBAYAR</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span id="payTotal" style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 38px; line-height: 1"></span>
+<button type="button" class="copyBtn" data-copy="amount" style="background: transparent; color: #FFF7E8; border-color: #E0A526">Salin</button>
+</div>
+<span style="font-size: 14px; color: #EAD9BC">Kode pesanan: <b id="payCode" style="color: #FFF7E8; letter-spacing: 1px"></b></span>
+<span id="payOngkirNote" style="display: none; font-size: 13px; line-height: 1.5; color: #F2C66B">Ongkir kurir online belum termasuk, dibayar terpisah sesuai tarif aplikasi.</span>
+</div>
+
+<div>
+<div class="payTabs" role="tablist">
+<button type="button" role="tab" id="tab-qris" aria-controls="panel-qris" aria-selected="true" data-tab="qris">QRIS</button>
+<button type="button" role="tab" id="tab-bca" aria-controls="panel-bca" aria-selected="false" data-tab="bca">Transfer BCA</button>
+</div>
+<div class="payPanel on" id="panel-qris" role="tabpanel" aria-labelledby="tab-qris">
+<div class="qrisWrap"><img id="qrisImg" src="img/qris.jpg" alt="QRIS Mitsu Bake"><div class="qrisMissing" id="qrisMissing">Gambar QRIS belum dipasang. Untuk sementara silakan pilih Transfer BCA.</div></div>
+<a href="img/qris.jpg" download="QRIS-Mitsu-Bake.jpg" class="copyBtn" style="align-self: center; display: inline-flex; align-items: center; text-decoration: none">Simpan gambar QRIS</a>
+<ol class="paySteps">
+<li>Buka GoPay, OVO, DANA, ShopeePay, atau m-banking.</li>
+<li>Pilih Scan / Bayar QRIS. Kalau pesan dari HP ini, simpan gambar QRIS lalu pilih dari galeri.</li>
+<li>Masukkan nominal <b data-t2="amount"></b> persis, lalu bayar.</li>
+<li>Screenshot bukti pembayaran.</li>
+</ol>
+</div>
+<div class="payPanel" id="panel-bca" role="tabpanel" aria-labelledby="tab-bca">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #8A5A0B">BANK BCA · NOMOR REKENING</span>
+<div class="copyRow"><b id="bcaNo"></b><button type="button" class="copyBtn" data-copy="rek">Salin</button></div>
+<span style="font-size: 15px">a.n. <b id="bcaName"></b></span>
+</div>
+<ol class="paySteps">
+<li>Transfer lewat BCA mobile, m-banking lain, atau ATM.</li>
+<li>Nominal <b data-t2="amount"></b> persis.</li>
+<li>Tulis kode <b data-t2="code"></b> di berita transfer.</li>
+<li>Screenshot bukti transfer.</li>
+</ol>
+</div>
+</div>
+
+<label class="payCheck"><input type="checkbox" id="paidCheck"><span>Saya sudah membayar <b data-t2="amount"></b> dan akan melampirkan bukti bayar di WhatsApp.</span></label>
+<a href="#" id="sendWa" class="sendWa" target="_blank" rel="noopener" aria-disabled="true">Kirim Pesanan via WhatsApp</a>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6B4423; text-align: center">Setelah chat WhatsApp terbuka, kirim pesan lalu lampirkan screenshot bukti bayar. Pesanan diproses setelah pembayaran dicek admin.</p>
+</div>
+</div>
+</div>
+
+</div>
+<script>
+{
+/* ====== DATA PEMBAYARAN — GANTI DI SINI ====== */
+const BCA_NO='209-301-5420';          // nomor rekening BCA
+const BCA_NAME='Luis Garcia';          // nama di rekening
+/* Gambar QRIS: simpan sebagai img/qris.jpg */
+/* ============================================= */
+
+const items={salt:{name:'Salt Bread',price:12000},tart:{name:'Hokkaido Cheese Tart',price:5000},cheese:{name:'Cheese Cuit',price:10000},coffee:{name:'Coffee Bean Cookies (isi 7 pcs)',price:6000},brownies:{name:'Brownies (isi 4 pcs)',price:12000}};
+const WA='6281241756328', MIN=50000;
+const q={salt:0,tart:0,cheese:0,coffee:0,brownies:0};
+let flip=false, method='qris', state={};
+const $=(s)=>document.querySelector(s), $$=(s)=>document.querySelectorAll(s);
+const rp=(n)=>'Rp'+n.toLocaleString('id-ID');
+const esc=(t)=>String(t).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=(id)=>($('#f-'+id)||{value:''}).value.trim();
+const d=new Date();
+const CODE='MB'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+
+function render(){
+  const cart=Object.keys(items).filter((k)=>q[k]>0).map((k)=>({label:items[k].name+' × '+q[k],sub:rp(items[k].price*q[k])}));
+  const total=Object.keys(items).reduce((t,k)=>t+items[k].price*q[k],0);
+  const count=Object.values(q).reduce((a,b)=>a+b,0);
+  const metode=(document.querySelector('input[name=ambil]:checked')||{value:'Ambil sendiri'}).value;
+  const kurir=metode!=='Ambil sendiri';
+  const promo=total>MIN;
+  const miss=[];
+  if(!cart.length)miss.push('pilih kue');
+  if(!val('nama'))miss.push('nama');
+  if(!val('wa'))miss.push('nomor WhatsApp');
+  if(val('alamat').length<15)miss.push('alamat lengkap');
+  if(!val('tanggal'))miss.push('tanggal');
+  state={cart,total,metode,kurir,promo};
+  const v={hasItems:cart.length>0,noItems:!cart.length,promo,promoHint:total>0&&!promo,valid:!miss.length,invalid:miss.length>0,
+    promoGap:total<MIN?'Tambah lebih dari '+rp(MIN-total)+' lagi':'Tambah 1 kue lagi',
+    totalText:rp(total)+(kurir?' + ongkir':''),metode,ongkirText:kurir?'Sesuai aplikasi':'Gratis',missing:miss.join(', '),
+    count:String(count),cartNames:cart.map((c)=>c.label).join(', ')};
+  $$('[data-if]').forEach((el)=>{el.style.display=v[el.dataset.if]?'contents':'none'});
+  $$('[data-t]').forEach((el)=>{el.textContent=v[el.dataset.t]??''});
+  $$('[data-q]').forEach((el)=>{el.textContent=q[el.dataset.q]});
+  $('#cartRows').innerHTML=cart.map((c)=>'<div style="display:flex;justify-content:space-between;gap:12px"><span>'+esc(c.label)+'</span><span>'+esc(c.sub)+'</span></div>').join('');
+  if(!v.valid&&$('#payModal').classList.contains('open'))closePay();
+  renderPay();
+}
+
+function waMessage(){
+  const {cart,total,metode,kurir,promo}=state;
+  const lines=['Halo Mitsu Bake! Saya mau pre-order (kode '+CODE+'):',''];
+  cart.forEach((c)=>lines.push('- '+c.label+' = '+c.sub));
+  if(promo)lines.push('Bonus promo: Coffee Bean Cookies (isi 7 pcs) × 1 (gratis)');
+  lines.push('Total kue: '+rp(total)+(kurir?' (belum termasuk ongkir kurir)':''));
+  lines.push('','Nama: '+val('nama'),'No. WhatsApp: '+val('wa'),'Alamat lengkap: '+val('alamat'),'Pengambilan: '+metode);
+  lines.push('Tanggal: '+val('tanggal')+(val('jam')?', jam '+val('jam'):''));
+  if(val('catatan'))lines.push('Catatan: '+val('catatan'));
+  lines.push('','SUDAH BAYAR '+rp(total)+' via '+(method==='qris'?'QRIS':'transfer BCA')+'. Bukti bayar saya lampirkan di chat ini.');
+  lines.push('Saya sudah membaca dan menyetujui aturan pre-order. Terima kasih!');
+  return lines.join('\n');
+}
+
+function renderPay(){
+  $('#payTotal').textContent=rp(state.total||0);
+  $('#payCode').textContent=CODE;
+  $('#payOngkirNote').style.display=state.kurir?'block':'none';
+  $$('[data-t2=amount]').forEach((el)=>{el.textContent=rp(state.total||0)});
+  $$('[data-t2=code]').forEach((el)=>{el.textContent=CODE});
+  $('#bcaNo').textContent=BCA_NO;
+  $('#bcaName').textContent=BCA_NAME;
+  const ok=$('#paidCheck').checked;
+  const a=$('#sendWa');
+  a.setAttribute('aria-disabled',ok?'false':'true');
+  a.href=ok?'https://wa.me/'+WA+'?text='+encodeURIComponent(waMessage()):'#';
+}
+
+let lastFocus=null;
+function openPay(){
+  lastFocus=document.activeElement;
+  $('#paidCheck').checked=false;
+  renderPay();
+  $('#payModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  $('.payClose').focus();
+}
+function closePay(){
+  $('#payModal').classList.remove('open');
+  document.body.style.overflow='';
+  if(lastFocus)lastFocus.focus();
+}
+function setTab(t){
+  method=t;
+  $$('[data-tab]').forEach((b)=>b.setAttribute('aria-selected',b.dataset.tab===t?'true':'false'));
+  $('#panel-qris').classList.toggle('on',t==='qris');
+  $('#panel-bca').classList.toggle('on',t==='bca');
+  renderPay();
+}
+function copy(text,btn){
+  const done=()=>{const o=btn.textContent;btn.textContent='Tersalin ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1600)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+}
+
+function bump(k,d){
+  q[k]=Math.max(0,q[k]+d);
+  if(d>0){flip=!flip;$$('[data-stamp]').forEach((el)=>{el.classList.remove('stampA','stampB');el.classList.add(flip?'stampB':'stampA')});}
+  render();
+}
+document.addEventListener('click',(e)=>{
+  const b=e.target.closest('[data-inc],[data-dec]');
+  if(b){bump(b.dataset.inc||b.dataset.dec,b.dataset.inc?1:-1);return;}
+  if(e.target.closest('[data-pay]')){openPay();return;}
+  if(e.target.closest('[data-close]')||e.target===$('#payModal')){closePay();return;}
+  const t=e.target.closest('[data-tab]');
+  if(t){setTab(t.dataset.tab);return;}
+  const c=e.target.closest('[data-copy]');
+  if(c){copy(c.dataset.copy==='rek'?BCA_NO.replace(/\D/g,''):String(state.total||0),c);return;}
+  if(e.target.closest('#sendWa')&&!$('#paidCheck').checked){e.preventDefault();}
+});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&$('#payModal').classList.contains('open'))closePay();});
+$('#paidCheck').addEventListener('change',renderPay);
+$('#qrisImg').addEventListener('error',()=>{$('#qrisImg').style.display='none';$('#qrisMissing').style.display='block';});
+$('#orderForm').addEventListener('input',render);
+$('#orderForm').addEventListener('change',render);
+$('#orderForm').addEventListener('submit',(e)=>e.preventDefault());
+render();
+}
+</script>
+</body>
+</html>
