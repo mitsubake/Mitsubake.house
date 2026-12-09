@@ -128,13 +128,6 @@ a:active,button:active{transform:scale(.95)}
 <div style="font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; letter-spacing: 6px; color: #B83A2B">お品書き</div>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 1.05">Menu Kami</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 22px 28px; background: #FFF7E8; border: 2px solid #B83A2B; outline: 1px solid #B83A2B; outline-offset: 5px">
-<div style="flex: none; width: 64px; height: 64px; border-radius: 50%; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 24px; color: #FFF7E8">特典</div>
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.15; color: #4A2C17">Belanja di atas Rp50.000, gratis 1 Coffee Bean Cookies</div>
-<div style="font-size: 15px; line-height: 1.5; color: #5C3A1E">Bonus 1 bungkus (isi 7 pcs) per pesanan. Tidak berlaku kelipatan, dihitung dari total harga kue sebelum ongkir.</div>
-</div>
-</div>
 <div class="grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 28px">
 <article class="card" style="flex: 1 1 300px; max-width: 380px; background: #FFF7E8; border: 1px solid #D9B77A; display: flex; flex-direction: column">
 <div style="position: relative; aspect-ratio: 4 / 3; background: #F4E4C8; overflow: hidden"><img src="img/salt-bread.jpg" alt="Salt Bread" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
@@ -297,8 +290,6 @@ a:active,button:active{transform:scale(.95)}
 <div id="cartRows" style="display: contents"></div>
 </div>
 <div data-if="noItems" style="display: none"><div style="font-style: italic; color: #EAD9BC">Belum ada kue dipilih. Tekan + atau Tambah di menu.</div></div>
-<div data-if="promo" style="display: none"><div style="display: flex; justify-content: space-between; gap: 12px; color: #F2C66B; font-weight: 600"><span>Bonus: Coffee Bean Cookies (isi 7 pcs) × 1</span><span>Gratis</span></div></div>
-<div data-if="promoHint" style="display: none"><div style="font-size: 14px; line-height: 1.5; color: #F2C66B"><span data-t="promoGap"></span> untuk dapat bonus 1 Coffee Bean Cookies (belanja di atas Rp50.000).</div></div>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span>Pengiriman: <span data-t="metode"></span></span><span><span data-t="ongkirText"></span></span></div>
 <div style="height: 1px; background: #E0A526; opacity: 0.6"></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 20px"><span>Total</span><span style="color: #E0A526"><span data-t="totalText"></span></span></div>
@@ -347,7 +338,6 @@ a:active,button:active{transform:scale(.95)}
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
 <div style="display: flex; align-items: center; gap: 14px">
 <span data-stamp style="width: 44px; height: 44px; border-radius: 8px; background: #B83A2B; display: flex; align-items: center; justify-content: center; font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 26px; color: #FFF7E8">蜜</span>
-<div style="display: flex; flex-direction: column"><span data-stamp style="font-weight: 600; font-size: 16px; display: inline-block">Keranjang: <span data-t="count"></span> item</span><span class="cnames" style="font-size: 14px; color: #EAD9BC"><span data-t="cartNames"></span></span><div data-if="promo" style="display: none"><span style="font-size: 13px; font-weight: 600; color: #F2C66B">Bonus 1 Coffee Bean Cookies didapat!</span></div><div data-if="promoHint" style="display: none"><span style="font-size: 13px; color: #F2C66B"><span data-t="promoGap"></span> untuk bonus cookies</span></div></div>
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; color: #E0A526"><span data-t="totalText"></span></span>
@@ -401,7 +391,6 @@ a:active,button:active{transform:scale(.95)}
 <ol class="paySteps">
 <li>Transfer lewat BCA mobile, m-banking lain, atau ATM.</li>
 <li>Nominal <b data-t2="amount"></b> persis.</li>
-<li>Tulis kode <b data-t2="code"></b> di berita transfer.</li>
 <li>Screenshot bukti transfer.</li>
 </ol>
 </div>
@@ -424,7 +413,7 @@ const BCA_NAME='Luis Garcia';          // nama di rekening
 /* ============================================= */
 
 const items={salt:{name:'Salt Bread',price:12000},tart:{name:'Hokkaido Cheese Tart',price:5000},cheese:{name:'Cheese Cuit',price:10000},coffee:{name:'Coffee Bean Cookies (isi 7 pcs)',price:6000},brownies:{name:'Brownies (isi 4 pcs)',price:12000}};
-const WA='6281241756328', MIN=50000;
+const WA='6281241756328';
 const q={salt:0,tart:0,cheese:0,coffee:0,brownies:0};
 let flip=false, method='qris', state={};
 const $=(s)=>document.querySelector(s), $$=(s)=>document.querySelectorAll(s);
@@ -440,16 +429,14 @@ function render(){
   const count=Object.values(q).reduce((a,b)=>a+b,0);
   const metode=(document.querySelector('input[name=ambil]:checked')||{value:'Ambil sendiri'}).value;
   const kurir=metode!=='Ambil sendiri';
-  const promo=total>MIN;
   const miss=[];
   if(!cart.length)miss.push('pilih kue');
   if(!val('nama'))miss.push('nama');
   if(!val('wa'))miss.push('nomor WhatsApp');
   if(val('alamat').length<15)miss.push('alamat lengkap');
   if(!val('tanggal'))miss.push('tanggal');
-  state={cart,total,metode,kurir,promo};
-  const v={hasItems:cart.length>0,noItems:!cart.length,promo,promoHint:total>0&&!promo,valid:!miss.length,invalid:miss.length>0,
-    promoGap:total<MIN?'Tambah lebih dari '+rp(MIN-total)+' lagi':'Tambah 1 kue lagi',
+  state={cart,total,metode,kurir};
+  const v={hasItems:cart.length>0,noItems:!cart.length,valid:!miss.length,invalid:miss.length>0,
     totalText:rp(total)+(kurir?' + ongkir':''),metode,ongkirText:kurir?'Sesuai aplikasi':'Gratis',missing:miss.join(', '),
     count:String(count),cartNames:cart.map((c)=>c.label).join(', ')};
   $$('[data-if]').forEach((el)=>{el.style.display=v[el.dataset.if]?'contents':'none'});
@@ -461,10 +448,9 @@ function render(){
 }
 
 function waMessage(){
-  const {cart,total,metode,kurir,promo}=state;
+  const {cart,total,metode,kurir}=state;
   const lines=['Halo Mitsu Bake! Saya mau pre-order (kode '+CODE+'):',''];
   cart.forEach((c)=>lines.push('- '+c.label+' = '+c.sub));
-  if(promo)lines.push('Bonus promo: Coffee Bean Cookies (isi 7 pcs) × 1 (gratis)');
   lines.push('Total kue: '+rp(total)+(kurir?' (belum termasuk ongkir kurir)':''));
   lines.push('','Nama: '+val('nama'),'No. WhatsApp: '+val('wa'),'Alamat lengkap: '+val('alamat'),'Pengambilan: '+metode);
   lines.push('Tanggal: '+val('tanggal')+(val('jam')?', jam '+val('jam'):''));
